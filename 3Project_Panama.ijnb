@@ -1,0 +1,152 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "8afb8543-7a55-4e2d-aa14-a0c8a133ce75",
+      "cell_type": "markdown",
+      "source": "<div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![Welcome](images/panama1.png)\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "8afb8543-7a55-4e2d-aa14-a0c8a133ce75"
+      }
+    },
+    {
+      "id": "50e94721-b7d4-40fa-b8eb-85e1f8f81847",
+      "cell_type": "markdown",
+      "source": "### # Foreign Function & Memory API (Java 22)",
+      "metadata": {
+        "language": "markdown",
+        "id": "50e94721-b7d4-40fa-b8eb-85e1f8f81847"
+      }
+    },
+    {
+      "id": "109f91cf-ca5b-4b76-bae7-a362e49220e8",
+      "cell_type": "markdown",
+      "source": "**Before :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "109f91cf-ca5b-4b76-bae7-a362e49220e8"
+      }
+    },
+    {
+      "id": "d7f98a60-4dd2-4650-9228-a5bf4b001b57",
+      "cell_type": "code",
+      "source": "// Step 1: Write this C file (processutil.c)\n// #include <unistd.h>\n// jint Java_ProcessUtil_getPid(JNIEnv* env, jobject obj) {\n//     return (jint) getpid();\n// }\n\n// Step 2: Compile\n// gcc -shared -fPIC -o libprocessutil.so processutil.c\n\n// Step 3: Java side\npublic class ProcessUtil {\n    static { System.loadLibrary(\"processutil\"); }\n    public native int getPid();\n}\n\nProcessUtil util = new ProcessUtil();\nSystem.out.println(util.getPid());",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "5ad5b58e-85ec-4afd-8077-8f10c917e013",
+      "cell_type": "markdown",
+      "source": "**After :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "5ad5b58e-85ec-4afd-8077-8f10c917e013"
+      }
+    },
+    {
+      "id": "d86bf96c-9eea-485d-8723-a8bf06fe393a",
+      "cell_type": "code",
+      "source": "import java.lang.foreign.*;\nimport java.lang.invoke.MethodHandle;\nimport static java.lang.foreign.ValueLayout.*;\n\nLinker linker       = Linker.nativeLinker();        //speaks your OS's calling convention\nSymbolLookup stdlib = linker.defaultLookup();       // phone book for the C standard library\n\nMethodHandle getPidHandle = linker.downcallHandle(  // Bridge - method handle to call the c fun\n    stdlib.find(\"getpid\").orElseThrow(),\n    FunctionDescriptor.of(JAVA_INT)                 \n);\n\nint pid = (int) getPidHandle.invokeExact();         //call the C function like a Java method\nSystem.out.println(\"PID : \" + pid);",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "066f69f4-0fbd-4520-9104-609b4f84887b",
+      "cell_type": "markdown",
+      "source": "**With Arena :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "066f69f4-0fbd-4520-9104-609b4f84887b"
+      }
+    },
+    {
+      "id": "e4033c2c-8fee-42c3-adb4-07562a19a9a1",
+      "cell_type": "code",
+      "source": "import java.lang.foreign.*;\nimport java.lang.invoke.MethodHandle;\nimport static java.lang.foreign.ValueLayout.*;\n\n// 1. Find the native library function\nLinker linker       = Linker.nativeLinker();\nSymbolLookup stdlib = linker.defaultLookup();\n\n// 2. Create a \"Method Handle\" (The bridge)\nMethodHandle getHostnameHandle = linker.downcallHandle(\n    stdlib.find(\"gethostname\").orElseThrow(),\n    FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_LONG)\n);\n\n// 3. Allocate \"Foreign Memory\" (Off-heap)\ntry (Arena arena = Arena.ofConfined()) {\n    MemorySegment buffer = arena.allocate(256);\n\n    // 4. Invoke it just like a Java method\n    int status = (int) getHostnameHandle.invokeExact(buffer, 256L);\n\n    if (status != 0) throw new RuntimeException(\"gethostname() failed: \" + status);\n    System.out.println(\"Hostname: \" + buffer.getString(0));\n} // Buffer freed here. automatically.",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "4fa0bc30-2395-4f7f-8198-00ac8bc8cc3a",
+      "cell_type": "code",
+      "source": "// Not shipped with std JDK, get from https://jdk.java.net/jextract/ \n`jextract` ",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "4410b3a1-650d-46ca-b6ed-28ec72007a93",
+      "cell_type": "markdown",
+      "source": "<div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![Welcome](images/panama2.png)\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "4410b3a1-650d-46ca-b6ed-28ec72007a93"
+      }
+    },
+    {
+      "id": "30f2296e-926c-46cf-baa9-c40dca9ac58e",
+      "cell_type": "markdown",
+      "source": "\n### # Vector API (Java 16 - 26, Eleventh Incubator)\n\n```\nUsage: Requires adding the module --add-modules jdk.incubator.vector\n```\n```bash\njavac --add-modules jdk.incubator.vector VectorDemo.java\njava --add-modules jdk.incubator.vector VectorDemo\n```",
+      "metadata": {
+        "language": "markdown",
+        "id": "30f2296e-926c-46cf-baa9-c40dca9ac58e"
+      }
+    },
+    {
+      "id": "51b73ed1-641d-4791-ae1e-ebcc0057229c",
+      "cell_type": "markdown",
+      "source": "**Before (Scalar Java) :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "51b73ed1-641d-4791-ae1e-ebcc0057229c"
+      }
+    },
+    {
+      "id": "8c207f6b-bed0-4c0b-a6eb-92f90ee099f7",
+      "cell_type": "code",
+      "source": "\nfloat[] a = {1.0f, 2.0f, 3.0f, 4.0f};\nfloat[] b = {2.0f, 3.0f, 4.0f, 5.0f};\nfloat[] c = new float[4];\nfor (int i = 0; i < a.length; i++) {\n    c[i] = a[i] + b[i];\n}\nSystem.out.println(Arrays.toString(c));\n",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "6cb221e5-c3b3-43ee-8e94-09d800e016a6",
+      "cell_type": "markdown",
+      "source": "**After (Vector API):**",
+      "metadata": {
+        "language": "markdown",
+        "id": "6cb221e5-c3b3-43ee-8e94-09d800e016a6"
+      }
+    },
+    {
+      "id": "b9f5074a-0cec-4f45-b1b1-14df6b5b39f7",
+      "cell_type": "code",
+      "source": "import jdk.incubator.vector.*;\nfloat[] a = {1.0f, 2.0f, 3.0f, 4.0f};\nfloat[] b = {2.0f, 3.0f, 4.0f, 5.0f};\nfloat[] c = new float[4];\nVectorSpecies<Float> SPECIES = FloatVector.SPECIES_128;\n\nfor (int i = 0; i < a.length; i += SPECIES.length()) {\n    FloatVector va = FloatVector.fromArray(SPECIES, a, i);\n    FloatVector vb = FloatVector.fromArray(SPECIES, b, i);\n    FloatVector vc = va.add(vb);\n    vc.intoArray(c, i);\n}\nSystem.out.println(Arrays.toString(c));",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

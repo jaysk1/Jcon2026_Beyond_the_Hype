@@ -1,0 +1,38 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "6f70b4bc-f7ec-4c11-953e-0b677692c113",
+      "cell_type": "markdown",
+      "source": "# PROJECT LILLIPUT\n- To shrink the Java object header from 128/96 bits down to 64 bits (and eventually 32 bits).\n\n### # Compact Object Headers (Java 17; JVM Option)\n```\nUsage: Requires adding JVM option on startup: `-XX:+UseCompactObjectHeaders`\n```",
+      "metadata": {
+        "language": "markdown",
+        "id": "6f70b4bc-f7ec-4c11-953e-0b677692c113"
+      }
+    },
+    {
+      "id": "137bcb26-93af-4378-8e04-ac3883496baf",
+      "cell_type": "markdown",
+      "source": "# PROJECT BABYLON\n- Babylon focus on \"extending Java to foreign programming models.\"\n\n### # Code Reflection (In-Progress) \nA structured, powerful evolution of standard Java reflection.\nEnables Java to deeply analyze and transform its own code on the fly.\nAutomatically convert Java directly into GPU kernels (CUDA/OpenCL) or raw SQL queries.",
+      "metadata": {
+        "language": "markdown",
+        "id": "137bcb26-93af-4378-8e04-ac3883496baf"
+      }
+    },
+    {
+      "id": "e99430af-d66b-4f31-88e4-f237f9ff8f54",
+      "cell_type": "markdown",
+      "source": "# PROJECT DETROIT\n- Detroit wants to seamlessly integrate Java with the Python and JavaScript ecosystems without leaving the Java Virtual Machine.\n\n### # Scripting Engine (In-Progress) \n\nDetroit embeds the native CPython and Chrome V8 engines directly into the JVM.\n\nUses Panama Integration. Give developers instant, zero-friction access to Python's massive AI/ML libraries and JavaScript's scripting tools directly from Java code.",
+      "metadata": {
+        "language": "markdown",
+        "id": "e99430af-d66b-4f31-88e4-f237f9ff8f54"
+      }
+    }
+  ]
+}

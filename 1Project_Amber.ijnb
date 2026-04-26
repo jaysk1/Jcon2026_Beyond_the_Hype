@@ -1,0 +1,292 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "a1cd4631-88d8-4d1b-a9d9-c7fd8369c7a4",
+      "cell_type": "markdown",
+      "source": "<div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![Welcome](images/amber.png)\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "a1cd4631-88d8-4d1b-a9d9-c7fd8369c7a4"
+      }
+    },
+    {
+      "id": "81fc6b76-f298-4a79-a684-2aafffad2a65",
+      "cell_type": "markdown",
+      "source": "\n### # Enhanced Switch Expressions (Java 14)",
+      "metadata": {
+        "language": "markdown",
+        "id": "81fc6b76-f298-4a79-a684-2aafffad2a65"
+      }
+    },
+    {
+      "id": "09a456b7-26e7-4f54-ab07-52c236111776",
+      "cell_type": "markdown",
+      "source": "\n**Before :**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "09a456b7-26e7-4f54-ab07-52c236111776"
+      }
+    },
+    {
+      "id": "c987e101-b98d-4bd7-89eb-452f76aa5dd2",
+      "cell_type": "code",
+      "source": "String type;\nint num = 2;\nswitch (num) {\n    case 1:\n        type = \"one\";\n        break;\n    case 2:\n        type = \"two\";\n        //break;\n    default:\n        type = \"other\";\n}\nSystem.out.println(type);",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "b4a3cc29-fd71-46f8-a585-6a581affad1c",
+      "cell_type": "markdown",
+      "source": "\n**After :**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "b4a3cc29-fd71-46f8-a585-6a581affad1c"
+      }
+    },
+    {
+      "id": "1005b2c8-94e0-4770-864e-7afc08c19b30",
+      "cell_type": "code",
+      "source": "int num = 2;\nString type = switch (num) {\n    case 1 -> \"one\";\n    case 2 -> \"two\";\n    default -> \"other\";\n};\nSystem.out.println(type);",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "5e5b5344-a671-442e-9c41-3c7b12860a61",
+      "cell_type": "markdown",
+      "source": "### # Records (Java 16)",
+      "metadata": {
+        "language": "markdown",
+        "id": "5e5b5344-a671-442e-9c41-3c7b12860a61"
+      }
+    },
+    {
+      "id": "feddf2f0-9691-4773-bbc0-3a769452a1df",
+      "cell_type": "markdown",
+      "source": "**Before**",
+      "metadata": {
+        "language": "markdown",
+        "id": "feddf2f0-9691-4773-bbc0-3a769452a1df"
+      }
+    },
+    {
+      "id": "40f5d5fd-16ca-4566-9aac-d0de755bef8c",
+      "cell_type": "code",
+      "source": "public class Person {\n    private final String name;\n    private final int age;\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n    public String getName() { return name; }\n    public int getAge() { return age; }\n    @Override public String toString() { return name + \" (\" + age + \")\"; }\n}\n\nPerson p = new Person(\"Jay\", 30);\nSystem.out.println(p);",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "2f4acb86-8082-4b50-989c-9c6127d50376",
+      "cell_type": "markdown",
+      "source": "**After**",
+      "metadata": {
+        "language": "markdown",
+        "id": "2f4acb86-8082-4b50-989c-9c6127d50376"
+      }
+    },
+    {
+      "id": "252c849e-8fb5-4643-a055-0f45f3ee6e58",
+      "cell_type": "code",
+      "source": "public record PersonRecord(String name, int age) { }\n\nPersonRecord pr = new PersonRecord(\"Jay\", 30);\nSystem.out.println(pr);",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "ce235902-7bcb-4dec-90e0-ca68a11335f0",
+      "cell_type": "markdown",
+      "source": "\n### # Pattern Matching for `instanceof` (Java 16)",
+      "metadata": {
+        "language": "markdown",
+        "id": "ce235902-7bcb-4dec-90e0-ca68a11335f0"
+      }
+    },
+    {
+      "id": "fbe95a85-457c-4db3-8ebf-0a2a47337f91",
+      "cell_type": "markdown",
+      "source": "\n**Before :**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "fbe95a85-457c-4db3-8ebf-0a2a47337f91"
+      }
+    },
+    {
+      "id": "bc386dcb-e445-4cf9-b151-57aca10b3489",
+      "cell_type": "code",
+      "source": "Object obj = \"Hello World\";\nif (obj instanceof String) {\n    String s = (String) obj;\n    System.out.println(s.length());\n}",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "e73a6d08-0d79-4f55-b173-a4c5a419de1d",
+      "cell_type": "markdown",
+      "source": "**After :**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "e73a6d08-0d79-4f55-b173-a4c5a419de1d"
+      }
+    },
+    {
+      "id": "e94ea9a6-fdaf-444f-8d72-3d8da2f152b0",
+      "cell_type": "code",
+      "source": "Object obj = \"Hello World\";\nif (obj instanceof String s) {\n    System.out.println(s.length());\n}",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "b0699d1f-3c14-41e1-88f6-76d10aa391c4",
+      "cell_type": "markdown",
+      "source": "### # Sealed Types (Java 17)",
+      "metadata": {
+        "language": "markdown",
+        "id": "b0699d1f-3c14-41e1-88f6-76d10aa391c4"
+      }
+    },
+    {
+      "id": "d57c28e8-87ba-4ea3-b66a-25cd9226b347",
+      "cell_type": "markdown",
+      "source": "\n**Before :**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "d57c28e8-87ba-4ea3-b66a-25cd9226b347"
+      }
+    },
+    {
+      "id": "efdb821a-2b56-4d5d-9af6-b5a204f942af",
+      "cell_type": "code",
+      "source": "abstract class Payment { }\nclass CreditCard extends Payment { }\nclass Cash extends Payment { }\n\n// Fake Payment\nclass FakePayment extends Payment { }",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "0173b41e-30b8-4e82-80f6-abdf1a0e47da",
+      "cell_type": "markdown",
+      "source": "\n**After :**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "0173b41e-30b8-4e82-80f6-abdf1a0e47da"
+      }
+    },
+    {
+      "id": "3486c407-fe06-40a7-b903-ac6ca058a94a",
+      "cell_type": "code",
+      "source": "// We 'seal' the class and explicitly permit only 3 subclasses\nsealed class Payment permits CashPayment, CardNetwork, DigitalPayment { }\n\n// Permitted subclasses must be 1.final, 2.sealed, or 3.non-sealed\n\n// 1.FINAL → no extension (cash is fixed)\nfinal class CashPayment extends Payment { }\n\n// 2. SEALED → controlled ecosystem (card networks)\nsealed class CardNetwork extends Payment permits Visa, MasterCard { }\n\nfinal class Visa extends CardNetwork { }\nfinal class MasterCard extends CardNetwork { }\n\n\n// 3. NON-SEALED → open ecosystem (digital payments evolve)\nnon-sealed class DigitalPayment extends Payment { }\n\nclass UPI extends DigitalPayment { }\nclass WalletPayment extends DigitalPayment { }\nclass CryptoPayment extends DigitalPayment { }\n\n//class FakePayment extends Payment { }",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "41d64fa2-f810-403e-9c9c-0caae77fc6c2",
+      "cell_type": "markdown",
+      "source": "### # Pattern Matching for Switch (Java 21)",
+      "metadata": {
+        "language": "markdown",
+        "id": "41d64fa2-f810-403e-9c9c-0caae77fc6c2"
+      }
+    },
+    {
+      "id": "ac6d5512-cf9f-4c22-8bd2-17700880eb36",
+      "cell_type": "markdown",
+      "source": "**Sample :**",
+      "metadata": {
+        "language": "java",
+        "id": "ac6d5512-cf9f-4c22-8bd2-17700880eb36"
+      }
+    },
+    {
+      "id": "13878fc3-35ba-4f28-8822-1419b66c7917",
+      "cell_type": "code",
+      "source": "\nObject obj = 123;\nswitch (obj) {\n    case Integer i -> System.out.println(\"int: \" + i);\n    case String s -> System.out.println(\"string: \" + s);\n    default -> System.out.println(\"unknown type\");\n}\n",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "0f71058b-8aa5-41a5-b786-b9ff83ad5531",
+      "cell_type": "markdown",
+      "source": "### # Stream Gatherers (Java 24)",
+      "metadata": {
+        "language": "markdown",
+        "id": "0f71058b-8aa5-41a5-b786-b9ff83ad5531"
+      }
+    },
+    {
+      "id": "edd2af50-0bbf-46eb-b537-ad808e9646b3",
+      "cell_type": "markdown",
+      "source": "**Sample :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "edd2af50-0bbf-46eb-b537-ad808e9646b3"
+      }
+    },
+    {
+      "id": "045687f3-c77d-4913-a15e-0df02e0935ed",
+      "cell_type": "code",
+      "source": "import java.util.stream.Stream;\nimport java.util.stream.Gatherers;\n\n        Stream.of(1, 2, 3, 4)\n            .gather(Gatherers.windowFixed(2)) //custom intermediate stream operations\n            .forEach(System.out::println);",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "27a3b21f-81c3-414a-b179-a71c48693071",
+      "cell_type": "markdown",
+      "source": "### # Flexible Constructor Bodies in Records (Java 25)",
+      "metadata": {
+        "language": "markdown",
+        "id": "27a3b21f-81c3-414a-b179-a71c48693071"
+      }
+    },
+    {
+      "id": "c78fa0b6-4a0e-418d-be52-c2abfb06c200",
+      "cell_type": "markdown",
+      "source": "**Sample :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "c78fa0b6-4a0e-418d-be52-c2abfb06c200"
+      }
+    },
+    {
+      "id": "e9a5b90f-c4ea-4487-85cc-0d9c135ddc64",
+      "cell_type": "code",
+      "source": "public record User(String name, String email) {\n    public User {\n        name = name.strip();\n        //enforce constraints while staying compact\n        if (!email.contains(\"@\")) throw new IllegalArgumentException(\"Invalid email\");\n    }\n}\nUser u = new User(\"Jay   \", \"jay@gmail.com\");\nSystem.out.println(u);\n",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

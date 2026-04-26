@@ -1,0 +1,59 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "3a819b97-17fe-4fae-9cde-2ff36528b21d",
+      "cell_type": "markdown",
+      "source": "<div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![Welcome](images/leyden.png)\n</div>\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "3a819b97-17fe-4fae-9cde-2ff36528b21d"
+      }
+    },
+    {
+      "id": "c4887ee2-e08e-4d23-bc95-59c183c312a4",
+      "cell_type": "markdown",
+      "source": "### # Ahead-of-Time Cahce (Java 24 - 26)\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "c4887ee2-e08e-4d23-bc95-59c183c312a4"
+      }
+    },
+    {
+      "id": "03971c9e-c6c8-47f8-9629-a17d12bb4b51",
+      "cell_type": "markdown",
+      "source": "##### Leyden Workflow (Java 25+)\n##### Step 1: The Training Run\nRun your application while performing typical tasks. The JVM records class loading, method profiles, and linking data.\n\n```bash\n  java -XX:AOTCacheOutput=app.aot -jar my-app.jar\n```\n##### Step 2: The Production Run (\"Magic\" Step)\nNow, run your application using that cache. The JVM skips the heavy lifting and starts almost instantly.\n\n```bash\n  java -XX:AOTCache=app.aot -jar my-app.jar\n```\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "03971c9e-c6c8-47f8-9629-a17d12bb4b51"
+      }
+    },
+    {
+      "id": "a7e5e5cc-0d56-44c5-8966-84178ef6e512",
+      "cell_type": "code",
+      "source": "//Extra Info\n//JAVA_TOOL_OPTIONS=\"-XX:AOTCache=app.aot\" ",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "6795ceb8-1a9d-4d07-819c-9b552d845be7",
+      "cell_type": "markdown",
+      "source": "<div style=\"display: flex; flex-direction: column; align-items: center;\">\n\n<h3>What are you building?</h3>\n\n<table>\n<thead>\n<tr>\n<th align=\"left\">App Type / Domain</th>\n<th align=\"left\">Primary Focus</th>\n<th align=\"left\">Key Features to Leverage</th>\n</tr>\n</thead>\n<tbody>\n<tr><td><b>Microservices</b></td><td>Loom + Amber</td><td>Virtual Threads, Scoped Values, Records, Sealed Types</td></tr>\n<tr><td><b>Serverless / Lambdas</b></td><td>Leyden</td><td>AOT Cache, AOT Method Profiling, Fast Startup</td></tr>\n<tr><td><b>High-Traffic APIs</b></td><td>Loom</td><td>Virtual Threads, Structured Concurrency, Scoped Values</td></tr>\n<tr><td><b>Domain Modelling</b></td><td>Amber</td><td>Records, Sealed Types, Pattern Matching for Switch</td></tr>\n<tr><td><b>Trading / High-Freq</b></td><td>Valhalla + Panama</td><td>Value Classes, Heap Flattening, Vector API</td></tr>\n<tr><td><b>Image / Media Processing</b></td><td>Panama</td><td>FFM API, Arena Memory Management</td></tr>\n<tr><td><b>AI / ML Libraries</b></td><td>Panama + Babylon</td><td>Vector API, FFM API, Code Reflection</td></tr>\n<tr><td><b>Game Engines</b></td><td>Valhalla + Panama</td><td>Value Classes, Heap Flattening, Vector API</td></tr>\n<tr><td><b>CLI Tools</b></td><td>Leyden + Amber</td><td>AOT Cache, Records, Enhanced Switch</td></tr>\n<tr><td><b>Data Pipelines</b></td><td>Amber + Loom</td><td>Stream Gatherers, Virtual Threads, Pattern Matching</td></tr>\n<tr><td><b>Native Interop</b></td><td>Panama</td><td>FFM API, Arena, jextract</td></tr>\n<tr><td><b>Cloud / Containers</b></td><td>Leyden + Loom</td><td>AOT Cache, Virtual Threads, Compact Object Headers</td></tr>\n</tbody>\n</table>\n\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "6795ceb8-1a9d-4d07-819c-9b552d845be7"
+      }
+    }
+  ]
+}

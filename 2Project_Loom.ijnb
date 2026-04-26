@@ -1,0 +1,132 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "dbe871e8-a943-4a87-9936-1a330c177c92",
+      "cell_type": "markdown",
+      "source": " <div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![VT](images/loom1.png)\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "dbe871e8-a943-4a87-9936-1a330c177c92"
+      }
+    },
+    {
+      "id": "2497c97d-ca1a-4516-ac3b-933431519606",
+      "cell_type": "markdown",
+      "source": "### # Virtual Threads (Java 21)",
+      "metadata": {
+        "language": "markdown",
+        "id": "2497c97d-ca1a-4516-ac3b-933431519606"
+      }
+    },
+    {
+      "id": "464d25e8-3c4b-458b-bc0d-a227e66d6f67",
+      "cell_type": "markdown",
+      "source": "\n**Compare :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "464d25e8-3c4b-458b-bc0d-a227e66d6f67"
+      }
+    },
+    {
+      "id": "3868964f-c916-42f3-becb-f5bd5604eed9",
+      "cell_type": "code",
+      "source": "int TASKS = 100; \n// -------- Before: Platform Threads --------\nlong startp = System.currentTimeMillis();\n\nfor (int i = 0; i < TASKS; i++) {\n    new Thread(() -> {\n        try { Thread.sleep(1000); } catch (Exception e) {}\n    }).start();\n}\n\nlong endp = System.currentTimeMillis();\nSystem.out.println(\"Platform threads time: \" + (endp - startp));\n\n// -------- After: Virtual Threads --------\nlong startv = System.currentTimeMillis();\n\nfor (int i = 0; i < TASKS; i++) {\n    Thread.ofVirtual().start(() -> {\n        try { Thread.sleep(1000); } catch (Exception e) {}\n    });\n}\n\nlong endv = System.currentTimeMillis();\nSystem.out.println(\"Virtual threads time: \" + (endv - startv));",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "ee6c43ff-e50f-4896-ba52-7ee7d8c8649b",
+      "cell_type": "markdown",
+      "source": " <div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![VT](images/loom2.png)\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "ee6c43ff-e50f-4896-ba52-7ee7d8c8649b"
+      }
+    },
+    {
+      "id": "985761bc-b9be-4021-87de-bc3d25da7e31",
+      "cell_type": "markdown",
+      "source": "\n\n### # Structured Concurrency (Java 21 - 26, Sixth Preview)\n\n```\nUsage: Requires adding the --enable-preview flag. \n```\n```bash\njava --source 21 --enable-preview MyProgram.java \n```",
+      "metadata": {
+        "language": "markdown",
+        "id": "985761bc-b9be-4021-87de-bc3d25da7e31"
+      }
+    },
+    {
+      "id": "10bb0e38-fcbd-4cc2-a4b2-78bfe56217f5",
+      "cell_type": "markdown",
+      "source": "\n**Sample :**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "10bb0e38-fcbd-4cc2-a4b2-78bfe56217f5"
+      }
+    },
+    {
+      "id": "b300a80f-3f76-46a5-a5b3-9917a273c2c3",
+      "cell_type": "code",
+      "source": "import java.util.concurrent.StructuredTaskScope;\n\ntry (var scope = StructuredTaskScope.open()) {\n    \n    var subtask1 = scope.fork(() -> \"Result1\");\n    var subtask2 = scope.fork(() -> \"Result2\");\n    //var subtask2 = scope.fork(() -> {throw new RuntimeException(\"Task 2 failed\");});\n    \n    // join() waits for all. \n    // If any fail, it automatically shuts down the scope and throws a StructuredTaskScope.FailedException\n    scope.join();  \n             \n    System.out.println(\"Task 1 completed : \"+ subtask1.get());\n    System.out.println(\"Task 2 completed : \"+ subtask2.get());\n    \n} catch (StructuredTaskScope.FailedException e) {\n    System.out.println(\"Scope failed because a subtask failed:\");\n    System.out.println(e.getCause());\n} ",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "874b2097-8aba-47b9-8aca-10d383c83071",
+      "cell_type": "code",
+      "source": "//ShutdownOnFailure or ShutdownOnSuccess in JDK 21; \n//awaitAllSuccessfulOrThrow() or anySuccessfulResultOrThrow() in JDK 25+\nvar subtask2 = scope.fork(() -> {throw new RuntimeException(\"Task 2 failed\");});",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "807ab551-d7d4-4cb6-ba28-23279d7e5c5a",
+      "cell_type": "markdown",
+      "source": " <div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![VT](images/loom3.png)\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "807ab551-d7d4-4cb6-ba28-23279d7e5c5a"
+      }
+    },
+    {
+      "id": "50cf9490-cc8d-43f1-8a1c-bb8149b57494",
+      "cell_type": "markdown",
+      "source": "\n### # Scoped Values (Java 25)",
+      "metadata": {
+        "language": "markdown",
+        "id": "50cf9490-cc8d-43f1-8a1c-bb8149b57494"
+      }
+    },
+    {
+      "id": "a64be35e-855a-472b-973d-4fc8b4c88dd9",
+      "cell_type": "markdown",
+      "source": "\n**Sample:**\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "a64be35e-855a-472b-973d-4fc8b4c88dd9"
+      }
+    },
+    {
+      "id": "a40ed987-a09c-4501-bae8-38ae9dafb8f9",
+      "cell_type": "code",
+      "source": "// 1. Define the container\npublic static final ScopedValue<String> USER_ID = ScopedValue.newInstance();\n\nvoid processOrder() {\n    System.out.println(\"User ID from inside is : \" + USER_ID.get());\n}\n\n// 2. Bind the value for a specific block of execution\nScopedValue.where(USER_ID, \"Alice\").run(() -> {\n    // Inside this lambda (and any method it calls), USER_ID is \"Alice\" \n    processOrder();\n});\n\n// 3. Outside that block, USER_ID is no longer accessible, preventing leaks.\nSystem.out.println(\"User ID from outside is : \" + USER_ID.get());",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

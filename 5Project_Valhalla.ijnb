@@ -1,0 +1,123 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "eb2799c4-cf79-4420-8903-0fadfa3d1411",
+      "cell_type": "markdown",
+      "source": "<div style=\"width: 95%; margin: 10 auto; display: block;\">\n\n![Welcome](images/valhalla.png)\n</div>",
+      "metadata": {
+        "language": "markdown",
+        "id": "eb2799c4-cf79-4420-8903-0fadfa3d1411"
+      }
+    },
+    {
+      "id": "ed98d39c-1210-4231-bed7-59da44c79d2b",
+      "cell_type": "markdown",
+      "source": "### Value Classes (Preview in Java 26 EA buils)\n\n```\nUsage: Requires EA builds: https://jdk.java.net/valhalla/\n```",
+      "metadata": {
+        "language": "markdown",
+        "id": "ed98d39c-1210-4231-bed7-59da44c79d2b"
+      }
+    },
+    {
+      "id": "941dede9-45b0-4822-80d6-eb41eedf62b5",
+      "cell_type": "markdown",
+      "source": "**Before (Standard Java class):**",
+      "metadata": {
+        "language": "markdown",
+        "id": "941dede9-45b0-4822-80d6-eb41eedf62b5"
+      }
+    },
+    {
+      "id": "40ff5824-b8f7-4f3f-9319-92ebd43f5b6f",
+      "cell_type": "code",
+      "source": "\npublic class Point {\n    private final double x, y;\n    public Point(double x, double y) { this.x = x; this.y = y; }\n    public double x() { return x; }\n    public double y() { return y; }\n}\nPoint p = new Point(1.0, 2.0);\nSystem.out.println(\"x = \" + p.x() + \", y = \" + p.y());",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "c6cee8ee-d032-4404-9898-2b029e2ab47f",
+      "cell_type": "markdown",
+      "source": "**After (value class- syntax may change as Valhalla evolves):**",
+      "metadata": {
+        "language": "markdown",
+        "id": "c6cee8ee-d032-4404-9898-2b029e2ab47f"
+      }
+    },
+    {
+      "id": "20d0bfc7-d9c8-4418-974a-7d8ece00a8c3",
+      "cell_type": "code",
+      "source": "public value class Point {\n    private final double x, y;\n    public Point(double x, double y) { this.x = x; this.y = y; }\n    public double x() { return x; }\n    public double y() { return y; }\n}\nPoint p = new Point(1.0, 2.0);\nSystem.out.println(\"x = \" + p.x() + \", y = \" + p.y());",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "10f59ba3-4f05-4d76-b76d-191951bc24d5",
+      "cell_type": "markdown",
+      "source": "### Heap Flattening",
+      "metadata": {
+        "language": "markdown",
+        "id": "10f59ba3-4f05-4d76-b76d-191951bc24d5"
+      }
+    },
+    {
+      "id": "7d06eb1f-bc45-449e-a8f8-19f514d70b8e",
+      "cell_type": "markdown",
+      "source": "**Before :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "7d06eb1f-bc45-449e-a8f8-19f514d70b8e"
+      }
+    },
+    {
+      "id": "2b6566c9-1b24-4f10-bf47-dd14e1375779",
+      "cell_type": "code",
+      "source": "// Memory Layout:\n// 1. A 64-bit pointer (8 bytes) in the array.\n// 2. An object on the heap with a 12-16 byte header.\n// 3. 2 bytes of actual data (x,y).\n// 4. Padding to align to 8-byte boundaries.\nPoint[] arr = new Point[1000];",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "ae4e1a26-3979-43fe-b481-a04c8a1a53c1",
+      "cell_type": "markdown",
+      "source": "**After :**",
+      "metadata": {
+        "language": "markdown",
+        "id": "ae4e1a26-3979-43fe-b481-a04c8a1a53c1"
+      }
+    },
+    {
+      "id": "49cf5ba6-e8cb-4a92-8135-c5eeadf4f34c",
+      "cell_type": "code",
+      "source": "// Memory Layout:\n// The array becomes a contiguous \"flat\" block of memory.\n// It stores [x,y,x,y,x,y...] directly.\n// (Actual use requires Valhalla-enabled JVM and compiler.) with --enable-preview\nPoint[] arr = new Point[1000];",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "87f3af35-de90-4e73-b3f7-93a3ea9f6ac0",
+      "cell_type": "markdown",
+      "source": "WATCH : https://www.youtube.com/watch?v=Dhn-JgZaBWo",
+      "metadata": {
+        "language": "markdown",
+        "id": "87f3af35-de90-4e73-b3f7-93a3ea9f6ac0"
+      }
+    }
+  ]
+}
