@@ -7,3 +7,5 @@ Get "Java Interactive Notebook" in VS Code by installing the Java Platform Exten
 OR 
 
 Rename the files to .ipynb files -- These are Jupyter Notebooks — GitHub renders them natively as formatted notebooks with cell outputs visible directly in the browser. :) 
+
+Note: I have also uploaded PDF files for each of the projects discussed for easier viewing.
